@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/snake.yml']
+    paths:
+      - .github/workflows/snake.yml
+      - .github/scripts/contribution_snake.py
 
 permissions: {}
 
@@ -21,13 +23,14 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Generate the contribution animation
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+      - name: Check out the contribution generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-light.svg?color_snake=#312E81&color_dots=#E6EDF3,#E9D5FF,#C084FC,#7C3AED,#312E81
-            dist/snake-dark.svg?color_snake=#C084FC&color_dots=#161B22,#312E81,#5B21B6,#7C3AED,#A855F7
+          persist-credentials: false
+      - name: Generate the contribution animation
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: python3 .github/scripts/contribution_snake.py "$PROFILE_OWNER" dist
       - name: Publish SVGs to the output branch
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
