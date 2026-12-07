@@ -22,8 +22,8 @@ I'm a Systems Analysis and Development student at IF Baiano. I make games as a h
 
 | Project | What I'm building |
 | --- | --- |
-| [Overshoot](https://github.com/Mikaziel/Overshoot) | A retro pixel-art FPS built with Python and Pygame. |
 | [Estuface](https://github.com/Mikaziel/Estuface) | An ESP32 system that monitors and automates a hydroponic lettuce setup. |
+| [Overshoot](https://github.com/Mikaziel/Overshoot) | A retro pixel-art FPS built with Python and Pygame. |
 
 
 ## GitHub activity
