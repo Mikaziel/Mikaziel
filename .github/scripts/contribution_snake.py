@@ -1,4 +1,4 @@
-"""Render an animated snake from the public GitHub contribution calendar."""
+"""Render animated GIFs from the public GitHub contribution calendar."""
 
 import argparse
 from datetime import date, timedelta
@@ -7,12 +7,16 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+from PIL import Image, ImageColor, ImageDraw
+
 CELL = 16
 HEIGHT = 7
 START_LENGTH = 3
+FRAME_MS = 60
+BODY, OUTLINE = 6, 7
 THEMES = {
-    "light": ("#312E81", ("#E6EDF3", "#E9D5FF", "#C084FC", "#7C3AED", "#312E81")),
-    "dark": ("#C084FC", ("#161B22", "#312E81", "#5B21B6", "#7C3AED", "#A855F7")),
+    "light": ("#312E81", "#C084FC", ("#E6EDF3", "#E9D5FF", "#C084FC", "#7C3AED", "#312E81")),
+    "dark": ("#C084FC", "#7C3AED", ("#161B22", "#312E81", "#5B21B6", "#7C3AED", "#A855F7")),
 }
 
 
@@ -67,90 +71,51 @@ def play(board, width):
     return path, frames, eaten
 
 
-def animate(attribute, values, times, duration, mode="linear"):
-    return (f'<animate attributeName="{attribute}" calcMode="{mode}" '
-            f'values="{values}" keyTimes="{times}" dur="{duration}s" repeatCount="indefinite"/>')
+def center(point):
+    x, y = point
+    return (x + START_LENGTH) * CELL + CELL // 2, y * CELL + CELL // 2
 
 
-def keyframes(attribute, values, duration, mode="linear"):
-    last = len(values) - 1
-    if mode == "discrete":
-        changes = [i for i in range(1, last) if values[i] != values[i - 1]]
-    else:
-        changes = [
-            i for i in range(1, last)
-            if values[i] - values[i - 1] != values[i + 1] - values[i]
-        ]
-    if not changes and values[0] == values[-1]:
-        return ""
-    indices = [0, *changes, last]
-    times = ";".join(f"{i / last:.7f}" for i in indices)
-    return animate(attribute, ";".join(str(values[i]) for i in indices), times, duration, mode)
+def bounds(point, radius):
+    x, y = point
+    return x - radius, y - radius, x + radius, y + radius
 
 
-def body_elements(centers, frames, color, duration):
-    """Draw only the occupied portion of each straight run."""
-    steps = [(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(centers, centers[1:])]
-    corners = [i for i in range(1, len(steps)) if steps[i - 1] != steps[i]]
-    breaks = [0, *corners, len(centers) - 1]
-    elements = [f'<g class="snake-body" stroke="{color}" stroke-width="9">']
-    for start, end in zip(breaks, breaks[1:]):
-        x, y = centers[start]
-        angle = {(CELL, 0): 0, (-CELL, 0): 180, (0, CELL): 90}[steps[start]]
-        left, right = (
-            [max(0, min(frame[endpoint], end) - start) * CELL for frame in frames]
-            for endpoint in (0, 1)
-        )
-        elements.append(
-            f'<line x1="{left[0]}" x2="{right[0]}" y1="0" y2="0" '
-            f'transform="translate({x} {y}) rotate({angle})">'
-            f'{keyframes("x1", left, duration)}{keyframes("x2", right, duration)}</line>'
-        )
-    for corner in corners:
-        x, y = centers[corner]
-        visible = [int(tail < corner <= head) for tail, head in frames]
-        elements.append(
-            f'<circle cx="{x}" cy="{y}" r="4.5" fill="{color}" stroke="none" opacity="{visible[0]}">'
-            f'{keyframes("opacity", visible, duration, "discrete")}</circle>'
-        )
-    elements.append('</g>')
-    return elements
+def snake_frame(background, route, tail, head):
+    frame = background.copy()
+    drawing = ImageDraw.Draw(frame)
+    body = route[tail:head + 1]
+    for color, width in ((OUTLINE, 11), (BODY, 9)):
+        drawing.line(body, fill=color, width=width, joint="curve")
+        drawing.ellipse(bounds(body[0], width // 2), fill=color)
+        drawing.ellipse(bounds(body[-1], width // 2 + 2), fill=color)
+    return frame
 
 
-def render(board, width, theme):
-    snake_color, dots = THEMES[theme]
-    path, frames, eaten = play(board, width)
+def render_frames(board, width, theme):
+    snake, outline, dots = THEMES[theme]
+    palette = [*dots, snake, outline]
+    background = Image.new("P", ((width + START_LENGTH) * CELL, HEIGHT * CELL))
+    background.putpalette([0, 0, 0] + [channel for color in palette for channel in ImageColor.getrgb(color)])
+    drawing = ImageDraw.Draw(background)
+    for point, level in board.items():
+        drawing.rounded_rectangle(bounds(center(point), 4), radius=2, fill=level + 1)
 
-    def center(point):
-        x, y = point
-        return (x + START_LENGTH) * CELL + CELL // 2, y * CELL + CELL // 2
+    path, steps, eaten = play(board, width)
+    route = list(map(center, path))
+    for tail, head in steps:
+        if path[head] in eaten:
+            drawing.rectangle(bounds(route[head], 4), fill=0)
+        yield snake_frame(background, route, tail, head)
 
-    frames = [frames[0]] + frames + [frames[-1]] * 20
-    last_frame = len(frames) - 1
-    duration = f"{last_frame * 0.055:.3f}"
-    view_width = (width + START_LENGTH) * CELL
-    svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{view_width}" height="{HEIGHT * CELL}" '
-        f'viewBox="0 0 {view_width} {HEIGHT * CELL}" role="img" aria-labelledby="title">',
-        '<title id="title">GitHub contribution snake growing with each contribution day it eats</title>',
-    ]
-    for point, level in sorted(board.items()):
-        x, y = center(point)
-        fade = ""
-        if point in eaten:
-            time = (eaten[point] + 1) / last_frame
-            fade = animate("opacity", "1;0;0", f"0;{time:.7f};1", duration, "discrete")
-        svg.append(f'<rect x="{x - 5}" y="{y - 5}" width="10" height="10" rx="2" fill="{dots[level]}">{fade}</rect>')
 
-    centers = list(map(center, path))
-    svg.extend(body_elements(centers, frames, snake_color, duration))
-    xs, ys = zip(*(centers[head] for _, head in frames))
-    svg.append(
-        f'<circle class="snake-head" cx="{xs[0]}" cy="{ys[0]}" r="6" fill="{snake_color}">'
-        f'{keyframes("cx", xs, duration)}{keyframes("cy", ys, duration)}</circle>'
+def save_gif(board, width, theme, output):
+    frames = list(render_frames(board, width, theme))
+    durations = [120] + [FRAME_MS] * (len(frames) - 2) + [1100]
+    frames[0].save(
+        output, save_all=True, append_images=frames[1:], duration=durations,
+        loop=0, transparency=0, background=0, disposal=2,
     )
-    svg.append('</svg>')
-    return "\n".join(svg) + "\n"
 
 
 def main():
@@ -170,7 +135,7 @@ def main():
     board, width = board_from_html(html)
     args.output.mkdir(parents=True, exist_ok=True)
     for theme in THEMES:
-        (args.output / f"snake-{theme}.svg").write_text(render(board, width, theme), encoding="utf-8")
+        save_gif(board, width, theme, args.output / f"snake-{theme}.gif")
 
 
 if __name__ == "__main__":

@@ -30,8 +30,11 @@ jobs:
       - name: Generate the contribution animation
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
-        run: python3 .github/scripts/contribution_snake.py "$PROFILE_OWNER" dist
-      - name: Publish SVGs to the output branch
+        run: |
+          python3 -m venv "$RUNNER_TEMP/snake-venv"
+          "$RUNNER_TEMP/snake-venv/bin/python" -m pip install --only-binary=:all: Pillow==13.0.0
+          "$RUNNER_TEMP/snake-venv/bin/python" .github/scripts/contribution_snake.py "$PROFILE_OWNER" dist
+      - name: Publish GIFs to the output branch
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ github.token }}
