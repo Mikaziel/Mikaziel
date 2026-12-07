@@ -44,3 +44,7 @@ I'm a Systems Analysis and Development student at IF Baiano. I build games and e
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-dark.svg">
   <img alt="Animated snake tracing Mikaziel's GitHub contribution graph" src="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-light.svg" width="960">
 </picture>
+
+## Find me
+
+[LinkedIn](https://www.linkedin.com/in/mikaziel/) · [Instagram](https://www.instagram.com/migpdias/)
