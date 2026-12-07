@@ -8,7 +8,7 @@
 
 ## About me
 
-I'm a Systems Analysis and Development student at IF Baiano. I make games as a hobby and enjoy experimenting with tools like Pygame. I also explore embedded systems through hands-on projects.
+I'm a Systems Analysis and Development student at IF Baiano. I explore embedded systems through hands-on projects. I also make games as a hobby and enjoy experimenting with tools like Pygame.
 
 ## Technologies
 
