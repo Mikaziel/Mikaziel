@@ -46,7 +46,7 @@ I'm a Systems Analysis and Development student at IF Baiano. I build games and e
 
 ## Find me
 
-[LinkedIn](https://www.linkedin.com/in/mikaziel/) · [Instagram](https://www.instagram.com/migpdias/)
+[Instagram](https://www.instagram.com/migpdias/)
 
 <p align="center">
   <img src="assets/footer.svg" alt="" width="960">
