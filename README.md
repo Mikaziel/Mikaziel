@@ -40,8 +40,8 @@ I'm a Systems Analysis and Development student at IF Baiano. I build games and e
 ### Contribution snake
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-dark.svg">
-  <img alt="Animated snake tracing Mikaziel's GitHub contribution graph" src="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-light.svg" width="960">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-dark.gif">
+  <img alt="Animated snake tracing Mikaziel's GitHub contribution graph" src="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-light.gif" width="960">
 </picture>
 
 <p align="center">
