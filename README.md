@@ -14,8 +14,8 @@ I'm a Systems Analysis and Development student at IF Baiano. I make games as a h
 
 | Area | Languages and tools |
 | --- | --- |
-| Game development | Python, Pygame |
 | Embedded systems | C++, ESP32, Arduino framework, PlatformIO |
+| Game development | Python, Pygame |
 | Web and DevOps coursework | HTML, CSS, Shell, Docker, GitHub Actions |
 
 ## Featured projects
