@@ -17,3 +17,11 @@ I'm a Systems Analysis and Development student at IF Baiano. I build games and e
 | Game development | Python, Pygame |
 | Embedded systems | C++, ESP32, Arduino framework, PlatformIO |
 | Web and DevOps coursework | HTML, CSS, Shell, Docker, GitHub Actions |
+
+## Featured projects
+
+| Project | What I'm building |
+| --- | --- |
+| [Overshoot](https://github.com/Mikaziel/Overshoot) | A retro pixel-art FPS built with Python and Pygame. |
+| [Estuface](https://github.com/Mikaziel/Estuface) | An ESP32 system that monitors and automates a hydroponic lettuce setup. |
+| **Fazendinha** | A Godot game in pre-production. |
