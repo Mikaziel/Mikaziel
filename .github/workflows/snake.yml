@@ -1,0 +1,38 @@
+name: Contribution snake
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/snake.yml']
+
+permissions: {}
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Generate the contribution animation
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#312E81&color_dots=#E6EDF3,#E9D5FF,#C084FC,#7C3AED,#312E81
+            dist/snake-dark.svg?color_snake=#C084FC&color_dots=#161B22,#312E81,#5B21B6,#7C3AED,#A855F7
+      - name: Publish SVGs to the output branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        with:
+          github_token: ${{ github.token }}
+          publish_branch: output
+          publish_dir: ./dist
+          keep_files: true
+          enable_jekyll: true

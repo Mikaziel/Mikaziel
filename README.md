@@ -37,3 +37,10 @@ I'm a Systems Analysis and Development student at IF Baiano. I build games and e
 ### Contribution streak
 
 [![GitHub contribution streak for Mikaziel](https://github-readme-streak-stats.herokuapp.com?user=Mikaziel&background=0D1117&border=312E81&ring=7C3AED&fire=C084FC&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=C084FC&sideLabels=E6EDF3&dates=E6EDF3)](https://github.com/Mikaziel#contribution-activity)
+
+### Contribution snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-dark.svg">
+  <img alt="Animated snake tracing Mikaziel's GitHub contribution graph" src="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-light.svg" width="960">
+</picture>
