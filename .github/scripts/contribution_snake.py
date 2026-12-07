@@ -72,6 +72,51 @@ def animate(attribute, values, times, duration, mode="linear"):
             f'values="{values}" keyTimes="{times}" dur="{duration}s" repeatCount="indefinite"/>')
 
 
+def keyframes(attribute, values, duration, mode="linear"):
+    last = len(values) - 1
+    if mode == "discrete":
+        changes = [i for i in range(1, last) if values[i] != values[i - 1]]
+    else:
+        changes = [
+            i for i in range(1, last)
+            if values[i] - values[i - 1] != values[i + 1] - values[i]
+        ]
+    if not changes and values[0] == values[-1]:
+        return ""
+    indices = [0, *changes, last]
+    times = ";".join(f"{i / last:.7f}" for i in indices)
+    return animate(attribute, ";".join(str(values[i]) for i in indices), times, duration, mode)
+
+
+def body_elements(centers, frames, color, duration):
+    """Draw only the occupied portion of each straight run."""
+    steps = [(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(centers, centers[1:])]
+    corners = [i for i in range(1, len(steps)) if steps[i - 1] != steps[i]]
+    breaks = [0, *corners, len(centers) - 1]
+    elements = [f'<g class="snake-body" stroke="{color}" stroke-width="9">']
+    for start, end in zip(breaks, breaks[1:]):
+        x, y = centers[start]
+        angle = {(CELL, 0): 0, (-CELL, 0): 180, (0, CELL): 90}[steps[start]]
+        left, right = (
+            [max(0, min(frame[endpoint], end) - start) * CELL for frame in frames]
+            for endpoint in (0, 1)
+        )
+        elements.append(
+            f'<line x1="{left[0]}" x2="{right[0]}" y1="0" y2="0" '
+            f'transform="translate({x} {y}) rotate({angle})">'
+            f'{keyframes("x1", left, duration)}{keyframes("x2", right, duration)}</line>'
+        )
+    for corner in corners:
+        x, y = centers[corner]
+        visible = [int(tail < corner <= head) for tail, head in frames]
+        elements.append(
+            f'<circle cx="{x}" cy="{y}" r="4.5" fill="{color}" stroke="none" opacity="{visible[0]}">'
+            f'{keyframes("opacity", visible, duration, "discrete")}</circle>'
+        )
+    elements.append('</g>')
+    return elements
+
+
 def render(board, width, theme):
     snake_color, dots = THEMES[theme]
     path, frames, eaten = play(board, width)
@@ -83,7 +128,6 @@ def render(board, width, theme):
     frames = [frames[0]] + frames + [frames[-1]] * 20
     last_frame = len(frames) - 1
     duration = f"{last_frame * 0.055:.3f}"
-    times = ";".join(f"{i / last_frame:.7f}" for i in range(len(frames)))
     view_width = (width + START_LENGTH) * CELL
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{view_width}" height="{HEIGHT * CELL}" '
@@ -98,26 +142,12 @@ def render(board, width, theme):
             fade = animate("opacity", "1;0;0", f"0;{time:.7f};1", duration, "discrete")
         svg.append(f'<rect x="{x - 5}" y="{y - 5}" width="10" height="10" rx="2" fill="{dots[level]}">{fade}</rect>')
 
-    route = "M " + " L ".join(f"{x} {y}" for x, y in map(center, path))
-    route_length = (len(path) - 1) * CELL
-
-    def dash(frame):
-        tail, head = frame
-        return f"0 {tail * CELL} {(head - tail) * CELL} {route_length}"
-
-    dashes = ";".join(map(dash, frames))
+    centers = list(map(center, path))
+    svg.extend(body_elements(centers, frames, snake_color, duration))
+    xs, ys = zip(*(centers[head] for _, head in frames))
     svg.append(
-        f'<path d="{route}" fill="none" stroke="{snake_color}" stroke-width="9" '
-        f'stroke-linejoin="round" stroke-dasharray="{dash(frames[0])}">'
-        f'{animate("stroke-dasharray", dashes, times, duration)}</path>'
-    )
-
-    centers = [center(path[head]) for _, head in frames]
-    x, y = centers[0]
-    xs, ys = (";".join(str(point[axis]) for point in centers) for axis in (0, 1))
-    svg.append(
-        f'<circle cx="{x}" cy="{y}" r="6" fill="{snake_color}">'
-        f'{animate("cx", xs, times, duration)}{animate("cy", ys, times, duration)}</circle>'
+        f'<circle class="snake-head" cx="{xs[0]}" cy="{ys[0]}" r="6" fill="{snake_color}">'
+        f'{keyframes("cx", xs, duration)}{keyframes("cy", ys, duration)}</circle>'
     )
     svg.append('</svg>')
     return "\n".join(svg) + "\n"
