@@ -26,11 +26,6 @@ I'm a Systems Analysis and Development student at IF Baiano. I make games as a h
 | [Estuface](https://github.com/Mikaziel/Estuface) | An ESP32 system that monitors and automates a hydroponic lettuce setup. |
 
 
-<p align="center">
-  <img src="assets/overshoot-gameplay.png" alt="First-person combat against a creature in Sector 07 of Overshoot" width="720"><br>
-  <em><a href="https://github.com/Mikaziel/Overshoot">Overshoot</a> gameplay in Sector 07, the opening level of the campaign.</em>
-</p>
-
 ## GitHub activity
 
 [9 public repositories](https://github.com/Mikaziel?tab=repositories) · [2 followers](https://github.com/Mikaziel?tab=followers)
