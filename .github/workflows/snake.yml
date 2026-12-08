@@ -34,7 +34,17 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/snake-venv"
           "$RUNNER_TEMP/snake-venv/bin/python" -m pip install --only-binary=:all: Pillow==13.0.0
           "$RUNNER_TEMP/snake-venv/bin/python" .github/scripts/contribution_snake.py "$PROFILE_OWNER" dist
-      - name: Publish GIFs to the output branch
+      - name: Refresh the contribution streak card
+        continue-on-error: true
+        env:
+          STREAK_CARD_URL: 'https://github-readme-streak-stats.herokuapp.com?user=Mikaziel&background=0D1117&border=312E81&ring=7C3AED&fire=C084FC&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=C084FC&sideLabels=E6EDF3&dates=E6EDF3&timezone=America%2FBahia'
+        run: |
+          curl --fail --silent --show-error --retry 2 --retry-max-time 35 --max-time 15 \
+            --output "$RUNNER_TEMP/streak.svg" "$STREAK_CARD_URL"
+          grep --quiet --fixed-strings 'Current Streak' "$RUNNER_TEMP/streak.svg"
+          grep --quiet --fixed-strings 'Longest Streak' "$RUNNER_TEMP/streak.svg"
+          mv "$RUNNER_TEMP/streak.svg" dist/streak.svg
+      - name: Publish profile graphics to the output branch
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ github.token }}
