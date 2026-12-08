@@ -8,27 +8,26 @@
 
 ## About me
 
-I'm a Systems Analysis and Development student. I explore embedded systems through hands-on projects. I also make games as a hobby and enjoy experimenting with tools like Pygame.
+I'm a Systems Analysis and Development student with training in back-end development using Ruby on Rails. I developed ESP32 firmware for Estuface, a hydroponic automation research project, and contributed to requirements engineering and software quality assurance on SIGIE. I also build games with Python and Pygame in my spare time.
 
 ## Technologies
 
 | Area | Languages and tools |
 | --- | --- |
-| Embedded systems | C++, ESP32, Arduino framework, PlatformIO |
-| Web and DevOps coursework | HTML, CSS, Shell, Docker, GitHub Actions |
-| Game development | Python, Pygame |
+| Embedded systems & IoT | C++, ESP32, Arduino framework, PlatformIO |
+| Back-end & databases | Ruby, Ruby on Rails, SQL, PostgreSQL |
+| DevOps | Git, GitHub Actions, Docker, Shell |
+| Game development (hobby) | Python, Pygame |
 
 ## Featured projects
 
-| Project | What I'm building |
+| Project | What I worked on |
 | --- | --- |
-| [Estuface](https://github.com/Mikaziel/Estuface) | An ESP32 system that monitors and automates a hydroponic lettuce setup. |
-| [Overshoot](https://github.com/Mikaziel/Overshoot) | A retro pixel-art FPS built with Python and Pygame. |
-
+| [Estuface](https://github.com/Mikaziel/Estuface) | Developed C++ firmware for an ESP32 prototype that monitors and automates hydroponic lettuce cultivation. |
+| [SIGIE](https://github.com/V1niGabriel/SIGIE--Sistema-Integrado-de-Gestao-de-Informatica-e-estoque) | Contributed to requirements engineering and QA for a team-built inventory management system using Ruby on Rails, PostgreSQL, and Docker. |
+| [Overshoot](https://github.com/Mikaziel/Overshoot) | Built a retro pixel-art FPS with Python and Pygame as a hobby project. |
 
 ## GitHub activity
-
-[9 public repositories](https://github.com/Mikaziel?tab=repositories) · [2 followers](https://github.com/Mikaziel?tab=followers)
 
 **Top languages by code size:** Python, C++, Shell, HTML, and CSS.
 
