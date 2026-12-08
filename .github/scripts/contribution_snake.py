@@ -103,14 +103,17 @@ def render_frames(board, width, theme):
 
     path, steps, eaten = play(board, width)
     route = list(map(center, path))
-    for tail, head in steps:
-        if path[head] in eaten:
+    for frame, (tail, head) in enumerate(steps):
+        if eaten.get(path[head]) == frame:
             drawing.rectangle(bounds(route[head], 4), fill=0)
         yield snake_frame(background, route, tail, head)
 
 
 def save_gif(board, width, theme, output):
     frames = list(render_frames(board, width, theme))
+    if len(frames) == 1:
+        frames[0].save(output, transparency=0)
+        return
     durations = [120] + [FRAME_MS] * (len(frames) - 2) + [1100]
     frames[0].save(
         output, save_all=True, append_images=frames[1:], duration=durations,
