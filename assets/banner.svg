@@ -16,6 +16,17 @@
     <circle cx="556" cy="184" r="4" fill="#C084FC"/>
     <circle cx="744" cy="62" r="4" fill="#C084FC"/>
     <circle cx="908" cy="90" r="4" fill="#C084FC"/>
+    <path d="M550 48h46l33 33h85l27 27h45 M550 81h32l42 42h53 M550 119h24l33 33h61 M554 210h56l26-26 M642 28v21l19 19h40l17 17 M756 28v12l22 22 M815 29v10l23 23 M851 75h40l15-15h13 M714 210h65l24-24h63l26-26h23 M825 208h49l26-26h20"/>
+    <circle cx="786" cy="108" r="3" fill="#C084FC"/>
+    <circle cx="677" cy="123" r="3" fill="#C084FC"/>
+    <circle cx="668" cy="152" r="3" fill="#C084FC"/>
+    <circle cx="636" cy="184" r="3" fill="#C084FC"/>
+    <circle cx="718" cy="85" r="3" fill="#C084FC"/>
+    <circle cx="778" cy="62" r="3" fill="#C084FC"/>
+    <circle cx="838" cy="62" r="3" fill="#C084FC"/>
+    <circle cx="919" cy="60" r="3" fill="#C084FC"/>
+    <circle cx="915" cy="160" r="3" fill="#C084FC"/>
+    <circle cx="920" cy="182" r="3" fill="#C084FC"/>
   </g>
   <rect x="55" y="52" width="42" height="4" rx="2" fill="#C084FC"/>
   <text x="55" y="132" fill="#E6EDF3" font-family="system-ui, sans-serif" font-size="76" font-weight="700">Miguel</text>
