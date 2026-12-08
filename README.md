@@ -36,7 +36,7 @@ I'm a Systems Analysis and Development student. I explore embedded systems throu
 
 ### Contribution streak
 
-[![GitHub contribution streak for Mikaziel](https://github-readme-streak-stats.herokuapp.com?user=Mikaziel&background=0D1117&border=312E81&ring=7C3AED&fire=C084FC&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=C084FC&sideLabels=E6EDF3&dates=E6EDF3)](https://github.com/Mikaziel#contribution-activity)
+[![GitHub contribution streak for Mikaziel](https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/streak.svg)](https://github.com/Mikaziel#contribution-activity)
 
 ### Contribution snake
 
