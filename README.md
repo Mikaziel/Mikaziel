@@ -25,6 +25,7 @@ I'm a Systems Analysis and Development student with training in back-end develop
 | --- | --- |
 | [Estuface](https://github.com/Mikaziel/Estuface) | Developed C++ firmware for an ESP32 prototype that monitors and automates hydroponic lettuce cultivation. |
 | [SIGIE](https://github.com/V1niGabriel/SIGIE--Sistema-Integrado-de-Gestao-de-Informatica-e-estoque) | Contributed to requirements engineering and QA for a team-built inventory management system using Ruby on Rails, PostgreSQL, and Docker. |
+| [SCRAP](https://github.com/Mikaziel/scrap) | Built a Python desktop tool for file conversion and compression, with SQLite-backed history and recovery of previous outputs. |
 | [Overshoot](https://github.com/Mikaziel/Overshoot) | Built a retro pixel-art FPS with Python and Pygame as a hobby project. |
 
 ## GitHub activity
