@@ -41,17 +41,25 @@ def board_from_html(html):
     calendar = Calendar()
     calendar.feed(html)
     days = calendar.days
-    if not days or (max(days) - min(days)).days not in (364, 365, 366):
-        raise ValueError("GitHub did not return a full contribution calendar")
+    if not days:
+        raise ValueError("GitHub returned no contribution dates")
 
-    first = min(days)
+    first, last = min(days), max(days)
+    day_count = (last - first).days + 1
+    # A year can include padding from the weeks at either end of the grid.
+    if not 365 <= day_count <= 366 + 2 * (HEIGHT - 1) or len(days) != day_count:
+        raise ValueError(
+            f"Expected a contiguous year of contributions, got {len(days)} dates "
+            f"from {first} through {last} ({day_count}-day span)"
+        )
+
     sunday = first - timedelta(days=(first.weekday() + 1) % HEIGHT)
-    last = (max(days) - sunday).days
+    last_offset = (last - sunday).days
     board = {}
     for day, level in days.items():
         offset = (day - sunday).days
         board[divmod(offset, HEIGHT)] = level
-    return board, last // HEIGHT + 1
+    return board, last_offset // HEIGHT + 1
 
 
 def shortest_paths(start, targets, occupied, width, can_advance=None):
