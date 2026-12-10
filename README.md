@@ -17,6 +17,7 @@ I'm a Systems Analysis and Development student with training in back-end develop
 | Embedded systems & IoT | C++, ESP32, Arduino framework, PlatformIO |
 | Back-end & databases | Ruby, Ruby on Rails, SQL, PostgreSQL |
 | DevOps | Git, GitHub Actions, Docker, Shell |
+| Desktop applications | Python, SQLite, CustomTkinter |
 | Game development (hobby) | Python, Pygame |
 
 ## Featured projects
