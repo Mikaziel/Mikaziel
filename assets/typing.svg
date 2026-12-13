@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="48" viewBox="0 0 420 48" role="img" aria-labelledby="title">
+  <title id="title">Turning curiosity into code.</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { animation: type 2s steps(28, end) both; transform-box: fill-box; transform-origin: left; }
+    }
+    @keyframes type { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  </style>
+  <defs>
+    <clipPath id="typing">
+      <rect class="reveal" x="38" y="1" width="344" height="46"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="418" height="46" rx="10" fill="#0D1117" stroke="#312E81"/>
+  <text x="38" y="31" textLength="344" lengthAdjust="spacingAndGlyphs" fill="#C084FC" font-family="monospace" font-size="20" clip-path="url(#typing)">Turning curiosity into code.</text>
+</svg>

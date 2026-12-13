@@ -1,6 +1,10 @@
-# Miguel · @Mikaziel
+<p align="center">
+  <img src="assets/banner.svg" alt="Miguel · Mikaziel" width="960">
+</p>
 
-> Turning curiosity into code.
+<p align="center">
+  <img src="assets/typing.svg" alt="Turning curiosity into code." width="420">
+</p>
 
 ## About me
 
@@ -30,3 +34,18 @@ I'm a Systems Analysis and Development student with training in back-end develop
 **Top languages by code size:** Python, C++, Shell, HTML, and CSS.
 
 <sub>Snapshot from December 7, 2026. Language ranking uses GitHub's reported bytes across public, non-fork repositories.</sub>
+
+### Contribution streak
+
+[![GitHub contribution streak for Mikaziel](https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/streak.svg)](https://github.com/Mikaziel#contribution-activity)
+
+### Contribution snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-dark.gif">
+  <img alt="Animated snake tracing Mikaziel's GitHub contribution graph" src="https://raw.githubusercontent.com/Mikaziel/Mikaziel/output/snake-light.gif" width="960">
+</picture>
+
+<p align="center">
+  <img src="assets/footer.svg" alt="" width="960">
+</p>
